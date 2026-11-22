@@ -51,8 +51,22 @@ def print_info(hash_to_files_list: list = runing_data.hash_to_files):
             for fp in runing_data.hash_to_files[t]:
                 print("\t", fp)
     print()
-    print(common.safe_format(config.l10n_data.get_text("info_print_info_duplicate_msg"), (size_total-size_if_one)//1024, size_total//1024))
-    print(common.safe_format(config.l10n_data.get_text("info_print_info_if_size-flag_duplicate_msg"), config.flag_size, (print_size_total-print_size_if_one)//1024, print_size_total//1024))
+    if size_total == size_if_one:
+        print(config.l10n_data.get_text("info_print_info_not_duplicate_msg"))
+
+    size_duplicate = size_total - size_if_one
+    print_size_duplicate = print_size_total - print_size_if_one
+
+    size_total = common.add_unit(size_total)
+    size_duplicate = common.add_unit(size_duplicate)
+    print_size_total = common.add_unit(print_size_total)
+    print_size_duplicate = common.add_unit(print_size_duplicate)
+    print(config.l10n_data.get_text("info_print_info_duplicate_msg"), end="\t")
+    print(f"\t{size_duplicate} / {size_total}")
+    
+    if config.flag_size > 0:
+        print(common.safe_format(config.l10n_data.get_text("info_print_info_if_size-flag_duplicate_msg"), config.flag_size), end="\t")
+        print(f"\t{print_size_duplicate} / {print_size_total}")
 
 
 def reg_opts():
