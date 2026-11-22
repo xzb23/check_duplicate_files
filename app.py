@@ -38,20 +38,22 @@ def print_info(hash_to_files_list: list = runing_data.hash_to_files):
     size_if_one = 0
     print_size_total = 0
     print_size_if_one = 0
+    count = 0
     for t in runing_data.hash_to_files:
         st_size = os.stat(runing_data.hash_to_files[t][0]).st_size
         size_total += st_size * len(runing_data.hash_to_files[t])
         size_if_one += st_size
-        if st_size <= config.flag_size:
+        if st_size < config.flag_size:
             continue
         print_size_total += st_size * len(runing_data.hash_to_files[t])
         print_size_if_one += st_size
         if len(runing_data.hash_to_files[t]) > 1:
+            count += 1
             print(t, f"size: {st_size} Byte")
             for fp in runing_data.hash_to_files[t]:
                 print("\t", fp)
     print()
-    if size_total == size_if_one:
+    if count == 0:
         print(config.l10n_data.get_text("info_print_info_not_duplicate_msg"))
 
     size_duplicate = size_total - size_if_one
