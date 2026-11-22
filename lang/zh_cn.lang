@@ -1,0 +1,6 @@
+help_fsize = 只打印文件大小大于fsize Byte的重复文件
+tip_traverse_dir = 正在遍历文件ing...
+info_traverse_dir = 完成    总计 {} 个文件
+tip_hash_files_from_glist = 正在计算文件散列ing...
+info_print_info_duplicate_msg = 重复部分占用/总占用:    {}KiB / {}KiB
+info_print_info_if_size-flag_duplicate_msg = 占用大于 {} Byte 的文件中，重复部分占用/总占用:    {}KiB / {}KiB

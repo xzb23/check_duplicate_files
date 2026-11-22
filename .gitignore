@@ -5,3 +5,5 @@ build
 *.spec
 *.backup
 /.venv
+/.vscode
+/conf.d

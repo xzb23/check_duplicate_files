@@ -2,19 +2,20 @@ from _in_package import *
 import config
 import common
 import runing_data
+import I18n
 
 
 def traverse_dir(root_dir):
-    print("正在遍历文件ing...")
+    print(config.l10n_data.get_text("tip_traverse_dir"))
     for path, dirs, files in os.walk(root_dir):
         path = common.formatting_path(path)
         for filename in files:
             runing_data.file_path_list.append(path + filename)
-    print(f"完成\t总计 {len(runing_data.file_path_list)} 个文件")
+    print(common.safe_format(config.l10n_data.get_text("info_traverse_dir"), len(runing_data.file_path_list)))
 
 
 def hash_files_from_glist(algorithm: function):
-    print("正在计算文件散列ing...")
+    print(config.l10n_data.get_text("tip_hash_files_from_glist"))
     i = 0
     p_old_i = -1
     for f_path in runing_data.file_path_list:
@@ -50,26 +51,33 @@ def print_info(hash_to_files_list: list = runing_data.hash_to_files):
             for fp in runing_data.hash_to_files[t]:
                 print("\t", fp)
     print()
-    print(f"重复部分占用/总占用:\t{(size_total-size_if_one)//1024}KiB / {size_total//1024}KiB")
-    print(f"占用大于 {config.flag_size} Byte 的文件中，重复部分占用/总占用:\t{(print_size_total-print_size_if_one)//1024}KiB / {print_size_total//1024}KiB")
+    print(common.safe_format(config.l10n_data.get_text("info_print_info_duplicate_msg"), (size_total-size_if_one)//1024, size_total//1024))
+    print(common.safe_format(config.l10n_data.get_text("info_print_info_if_size-flag_duplicate_msg"), config.flag_size, (print_size_total-print_size_if_one)//1024, print_size_total//1024))
 
 
 def reg_opts():
     parser = argparse.ArgumentParser()
     parser.add_argument("-P", "--path", default=None, required=False)
-    parser.add_argument("--fsize", default=None, required=False, help="只打印文件大小大于fsize Byte的重复文件")
+    parser.add_argument("--fsize", default=None, required=False, help=config.l10n_data.get_text("help_fsize"))
     args = parser.parse_args()
     if args.path != None:
         config.work_dir = args.path
     if args.fsize != None:
         config.flag_size = int(args.fsize)
 
-reg_opts()
+if __name__ == "__main__":
+    if not os.path.exists(config.work_dir):
+        exit(-1)
+    config.exe_dir = common.get_exe_dir()
 
-if not os.path.exists(config.work_dir):
-    exit(-1)
+    lang = common.get_config("lang")
+    if lang != None:
+        config.lang = lang
+    else: lang = config.lang
+    config.l10n_data = I18n.get_lang_file(lang)
+    reg_opts()
 
-traverse_dir(config.work_dir)
-hash_files_from_glist(hashlib.sha256)
+    traverse_dir(config.work_dir)
+    hash_files_from_glist(hashlib.sha256)
 
-print_info()
+    print_info()
