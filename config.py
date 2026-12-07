@@ -2,6 +2,7 @@ from _in_package import *
 
 flag_size: int = 0
 work_dir: str = "."
+sort_mode: str = "s-" # s+(Ascend by size) s- t+(Ascend by update time) t-
 exe_dir: str
 
 wait_c: int = 100

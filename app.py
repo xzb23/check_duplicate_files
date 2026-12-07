@@ -18,6 +18,9 @@ def hash_files_from_glist(algorithm: function):
     print(config.l10n_data.get_text("tip_hash_files_from_glist"))
     i = 0
     p_old_i = -1
+    file_count = len(runing_data.file_path_list)
+    print(f"\r  0/{file_count}", end="")
+    old_i_len = 3
     for f_path in runing_data.file_path_list:
         with open(f_path, "rb") as f:
             f_hash = hashlib.file_digest(f, algorithm)
@@ -26,9 +29,12 @@ def hash_files_from_glist(algorithm: function):
         i += 1
         if i % config.wait_c == 0:
             p_old_i = i
-            print(f"\r{i}/{len(runing_data.file_path_list)}", end="")
+            if len(str(i)) > old_i_len:
+                old_i_len = len(str(i))
+                print(f"\r{i}/{file_count}", end="")
+            print(f"\r{i}", end="")
     if p_old_i != -1 and i != p_old_i:
-        print(f"\r{i}/{len(runing_data.file_path_list)}", end="")
+        print(f"\r{i}/{file_count}", end="")
     print()
     
 
@@ -40,14 +46,16 @@ def print_info(hash_to_files_list: list = runing_data.hash_to_files):
     print_size_if_one = 0
     count = 0
     for t in runing_data.hash_to_files:
-        st_size = os.stat(runing_data.hash_to_files[t][0]).st_size
-        size_total += st_size * len(runing_data.hash_to_files[t])
+        this_file_count = len(runing_data.hash_to_files[t])
+        file_stat = os.stat(runing_data.hash_to_files[t][0])
+        st_size = file_stat.st_size
+        size_total += st_size * this_file_count
         size_if_one += st_size
         if st_size < config.flag_size:
             continue
-        print_size_total += st_size * len(runing_data.hash_to_files[t])
+        print_size_total += st_size * this_file_count
         print_size_if_one += st_size
-        if len(runing_data.hash_to_files[t]) > 1:
+        if this_file_count > 1:
             count += 1
             print(t, f"size: {st_size} Byte")
             for fp in runing_data.hash_to_files[t]:
@@ -75,13 +83,17 @@ def reg_opts():
     parser = argparse.ArgumentParser()
     parser.add_argument("-P", "--path", default=None, required=False)
     parser.add_argument("--fsize", default=None, required=False, help=config.l10n_data.get_text("help_fsize"))
+    parser.add_argument("--sort", default=None, required=False)
     args = parser.parse_args()
     if args.path != None:
         config.work_dir = args.path
     if args.fsize != None:
         config.flag_size = int(args.fsize)
+    if args.sort != None:
+        config.sort_mode = int(args.fsize)
 
-if __name__ == "__main__":
+
+def main():
     if not os.path.exists(config.work_dir):
         exit(-1)
     config.exe_dir = common.get_exe_dir()
@@ -97,3 +109,6 @@ if __name__ == "__main__":
     hash_files_from_glist(hashlib.sha256)
 
     print_info()
+
+if __name__ == "__main__":
+    main()
