@@ -86,15 +86,22 @@ def reg_opts():
     parser.add_argument("--sort", default=None, required=False)
     args = parser.parse_args()
     if args.path != None:
-        config.work_dir = args.path
+        config.work_dir = common.formatting_path(args.path)
+        if config.work_dir == None:
+            print("path_err")
+            exit(-1) # path_err
     if args.fsize != None:
         config.flag_size = int(args.fsize)
     if args.sort != None:
-        config.sort_mode = args.sort_mode
+        config.sort_mode = args.sort
+        if config.sort_mode not in config.sort_mode_list:
+            print("sort_mode_err")
+            exit(-2) # 其它用户输入错误
 
 
 def main():
     if not os.path.exists(config.work_dir):
+        print("path_err")
         exit(-1)
     config.exe_dir = common.get_exe_dir()
 

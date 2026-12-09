@@ -7,6 +7,8 @@ def formatting_path(path: str) -> str:
     path = path.replace("\\", "/")
     if path[-1] != "/":
             path += "/"
+    if not os.path.exists(path):
+        return None
     return path
 
 def get_exe_dir():
