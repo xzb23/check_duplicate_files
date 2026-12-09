@@ -90,7 +90,7 @@ def reg_opts():
     if args.fsize != None:
         config.flag_size = int(args.fsize)
     if args.sort != None:
-        config.sort_mode = int(args.fsize)
+        config.sort_mode = args.sort_mode
 
 
 def main():
