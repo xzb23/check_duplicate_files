@@ -1,5 +1,6 @@
 from _in_package import *
 import config
+from runing_data import FileInfoGroup
 
 
 def formatting_path(path: str) -> str:
@@ -41,7 +42,6 @@ def get_config(config_key: str):
         conf_v = conf.read().strip()
     return conf_v
 
-
 def safe_format(fmt_str: str, *args) -> str:
     try:
         return fmt_str.format(*args)
@@ -55,3 +55,9 @@ def add_unit(num: int) -> str:
             num = str(num)
             break
     return num+unit
+
+def getsortkeyfunc_s(dict: FileInfoGroup, key):
+    return dict[key].size
+
+def getsortkeyfunc_t(dict: FileInfoGroup, key):
+    return dict[key].update_time

@@ -2,8 +2,9 @@ from _in_package import *
 
 flag_size: int = 0
 work_dir: str = "."
-sort_mode_list: list[str] = ["s+", "s-", "t+", "t-"] # s+(Ascend by size) s- t+(Ascend by update time) t-
-sort_mode: str = "s-"
+sort_mode_dict: dict[str: tuple(function, bool) | None] = {"default": None, 
+    "s+": (None, False), "s-": (None, True), "t+": (None, False), "t-": (None, True)} # s+(Ascend by size) s- t+(Ascend by update time) t-
+sort_mode: str = "default"
 exe_dir: str
 
 wait_c: int = 100
