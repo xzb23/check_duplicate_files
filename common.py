@@ -3,6 +3,13 @@ import config
 from runing_data import FileInfoGroup
 
 
+def ask_for_consent() -> bool:
+    print(config.l10n_data.get_text("tip_ask_for_consent"), end=" ")
+    user_in = input().strip()
+    if user_in.lower() == "y":
+        return True
+    else: return False
+
 def formatting_path(path: str) -> str:
     path = path.strip()
     path = path.replace("\\", "/")
@@ -12,7 +19,7 @@ def formatting_path(path: str) -> str:
         return None
     return path
 
-def get_exe_dir():
+def get_exe_dir(): # not lang func
     if getattr(sys, "frozen", False):
         exe_dir = os.path.dirname(os.path.abspath(sys.executable))
     else:
@@ -36,6 +43,9 @@ def get_config(config_key: str):
                     configdir_path = config.exe_dir + "conf.d/"
         config.configdir_path = formatting_path(configdir_path)
     if config.configdir_path == None:
+        print(config.l10n_data.get_text("inquiry_newly_built_conf.d"))
+        if ask_for_consent():
+            os.mkdir(config.exe_dir + "conf.d/")
         return None
     config_path = config.configdir_path + config_key
     if not (os.path.isfile(config_path)):

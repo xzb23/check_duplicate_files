@@ -109,11 +109,11 @@ def init():
         exit(-1)
     config.exe_dir = common.get_exe_dir()
 
+    config.l10n_data = I18n.get_lang_file(config.lang)
     lang = common.get_config("lang")
     if lang != None:
         config.lang = lang
-    else: lang = config.lang
-    config.l10n_data = I18n.get_lang_file(lang)
+    config.l10n_data = I18n.get_lang_file(config.lang)
     reg_opts()
     config.sort_mode_dict["s+"] = (common.getsortkeyfunc_s, False)
     config.sort_mode_dict["s-"] = (common.getsortkeyfunc_s, True)
