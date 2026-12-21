@@ -35,6 +35,8 @@ def get_config(config_key: str):
                 else:
                     configdir_path = config.exe_dir + "conf.d/"
         config.configdir_path = formatting_path(configdir_path)
+    if config.configdir_path == None:
+        return None
     config_path = config.configdir_path + config_key
     if not (os.path.isfile(config_path)):
         return None

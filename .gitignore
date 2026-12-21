@@ -9,4 +9,4 @@ build
 /conf.d
 /test.py
 conf.dir
-lang\en.lang
+lang/en.lang
