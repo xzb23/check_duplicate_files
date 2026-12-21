@@ -1,4 +1,7 @@
 help_fsize = 只打印文件大小不小于fsize Byte的重复文件
+help_path = 指定检查的目录, 默认当前工作目录
+help_sort = 对输出列表重新排序，s+/s-为按文件大小升序/降序、t+/t-为按修改时间升序/降序。默认不重新排序
+
 tip_traverse_dir = 正在遍历文件ing...
 info_traverse_dir = 完成    总计 {} 个文件
 tip_hash_files_from_glist = 正在计算文件散列ing...

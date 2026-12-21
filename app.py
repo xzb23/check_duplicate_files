@@ -86,9 +86,9 @@ def print_info(hashs_info: runing_data.FileInfoGroup = runing_data.hashs_info, h
 
 def reg_opts():
     parser = argparse.ArgumentParser()
-    parser.add_argument("-P", "--path", default=None, required=False)
+    parser.add_argument("-P", "--path", default=None, required=False, help=config.l10n_data.get_text("help_path"))
     parser.add_argument("--fsize", default=None, required=False, help=config.l10n_data.get_text("help_fsize"))
-    parser.add_argument("--sort", default=None, required=False)
+    parser.add_argument("--sort", default=None, required=False, help=config.l10n_data.get_text("help_sort"))
     args = parser.parse_args()
     if args.path != None:
         config.work_dir = common.formatting_path(args.path)
