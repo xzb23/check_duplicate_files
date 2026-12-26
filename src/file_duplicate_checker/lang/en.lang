@@ -1,0 +1,14 @@
+# AI translation
+
+help_fsize = Only print duplicate files with file size not less than fsize Byte
+help_path = Specify directory to check, default current working directory
+help_sort = Reorder output list: s+/s- for ascending/descending file size, t+/t- for ascending/descending modification time. No reordering by default
+
+tip_traverse_dir = Traversing files...
+info_traverse_dir = Done total {} files
+tip_hash_files_from_glist = Calculating file hashes...
+info_print_info_duplicate_msg = Duplicate portion / total occupied:
+info_print_info_if_size-flag_duplicate_msg = Among files larger than {} Byte, duplicate portion / total occupied:
+info_print_info_not_duplicate_msg = No duplicate files found
+tip_ask_for_consent = (y/N)
+inquiry_newly_built_conf.d = Config directory not found, create new?
