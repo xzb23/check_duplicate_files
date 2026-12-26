@@ -11,3 +11,4 @@ build
 /test.py
 conf.dir
 lang/en.lang
+/cli.py

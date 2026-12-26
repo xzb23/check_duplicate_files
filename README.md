@@ -16,13 +16,16 @@
 `file-duplicate-checker [--help]`\
 或者 `dupfilecheck [--help]`
 
-## 源代码 (不推荐)
+## 从源代码安装
 ### 环境要求
 - python3.11+
 ### 使用方法
 1. 拉取代码\
 `git clone https://github.com/xzb23/check_duplicate_files.git`
-2. `python -m src.file_duplicate_checker.checker [--help]`
+2. 安装 `pip install -e .`
+3. 在终端中执行\
+`file-duplicate-checker [--help]`\
+或者 `dupfilecheck [--help]`
 
 ## 可执行文件（仅Windows提供）
 ### 使用方法
