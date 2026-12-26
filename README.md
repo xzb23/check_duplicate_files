@@ -3,20 +3,33 @@
 # 功能
 通过检查指定路径下所有文件的散列值判断重复文件
 
-# 使用
-## 源代码
+# 安装
+## pip
+### 环境要求
+- python3.11+
+### 使用方法
+1. 使用 `pypi` 安装\
+`pip install file-duplicate-checker`\
+或者从 [whl文件](https://github.com/xzb23/check_duplicate_files/releases) 安装\
+`pip install file_duplicate_checker.whl`
+2. 在终端中执行\
+`file-duplicate-checker [--help]`\
+或者 `dupfilecheck [--help]`
+
+## 源代码 (不推荐)
 ### 环境要求
 - python3.11+
 ### 使用方法
 1. 拉取代码\
 `git clone https://github.com/xzb23/check_duplicate_files.git`
-2. `python app.py [-P] [--fsize]`
+2. `python -m src.file_duplicate_checker.checker [--help]`
+
 ## 可执行文件（仅Windows提供）
 ### 使用方法
-1. 下载程序
+1. 下载程序并解压到空目录
 2. 添加环境变量（可选）
 3. 在终端中执行\
-`check_duplicate_files [-P] [--fsize]`
+`file_duplicate_checker [--help]`
 
 # 参数选项
 ```
