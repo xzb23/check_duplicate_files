@@ -9,8 +9,8 @@ exe_dir: str
 
 wait_c: int = 100
 
-lang: str = "zh_cn"
-l10n_data = None # : I18n.I18nText
+lang: str = "en"
+l10n_data = None # : I18n.I18nText # 需要修改
 
 configdir_path: str = None
 
