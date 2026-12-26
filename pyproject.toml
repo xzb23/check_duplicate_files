@@ -22,6 +22,7 @@ version = {attr = "file_duplicate_checker.__version__"}
 
 [project.scripts]
 dupfilecheck = "file_duplicate_checker.checker:main"
+file-duplicate-checker = "file_duplicate_checker.checker:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
