@@ -1,5 +1,5 @@
-from _in_package import *
-import config
+from ._in_package import *
+from . import config
 
 class I18nText:
     langid: str

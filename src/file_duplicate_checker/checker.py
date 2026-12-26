@@ -1,8 +1,8 @@
-from _in_package import *
-import config
-import common
-import runing_data
-import I18n
+from ._in_package import *
+from . import config
+from . import common
+from . import runing_data
+from . import I18n
 
 
 def traverse_dir(root_dir):
@@ -14,7 +14,7 @@ def traverse_dir(root_dir):
     print(common.safe_format(config.l10n_data.get_text("info_traverse_dir"), len(runing_data.file_path_list)))
 
 
-def hash_files_from_glist(algorithm: function):
+def hash_files_from_glist(algorithm: typing.Callable):
     print(config.l10n_data.get_text("tip_hash_files_from_glist"))
     i = 0
     p_old_i = -1

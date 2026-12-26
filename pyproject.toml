@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "file-duplicate-checker"
+authors = [
+    { name = "Aza/xz" }
+]
+dynamic = ["version"] 
+description = "A fast CLI tool and library to find duplicate files."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/xzb23/check_duplicate_files"
+
+[tool.setuptools.dynamic]
+version = {attr = "file_duplicate_checker.__version__"}
+
+[project.scripts]
+dupfilecheck = "file_duplicate_checker.checker:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"file_duplicate_checker" = ["lang/*"]

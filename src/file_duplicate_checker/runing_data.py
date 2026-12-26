@@ -1,11 +1,8 @@
-from _in_package import *
-import config
+from ._in_package import *
 
 
 class HashInfo():
-    # filepath: str
     hash_value: tuple[str, str] # hash_value, algorithm
-    # algorithm: str
     size: int
     update_time: float
     file_count: int

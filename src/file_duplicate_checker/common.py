@@ -1,6 +1,6 @@
-from _in_package import *
-import config
-from runing_data import FileInfoGroup
+from ._in_package import *
+from . import config
+from .runing_data import FileInfoGroup
 
 
 def ask_for_consent() -> bool:
@@ -20,7 +20,7 @@ def formatting_path(path: str) -> str:
     return path
 
 def get_exe_dir(): # not lang func
-    if getattr(sys, "frozen", False):
+    if getattr(sys, "frozen", False): # 被打包为可执行程序
         exe_dir = os.path.dirname(os.path.abspath(sys.executable))
     else:
         exe_dir = os.path.dirname(os.path.abspath(__file__))
