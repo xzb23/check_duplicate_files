@@ -10,11 +10,12 @@ exe_dir: str
 wait_c: int = 100
 
 lang: str = "en"
-l10n_data = None # : I18n.I18nText # 需要修改
+l10n_data: "I18n.I18nText"
 
 configdir_path: str = None
 
 unit_list = ["Byte", "KiB", "MiB", "GiB", "TiB"]
 
 
-# from . import I18n
+if typing.TYPE_CHECKING:
+    from . import I18n

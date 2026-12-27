@@ -26,18 +26,19 @@ def get_exe_dir(): # not lang func
         exe_dir = os.path.dirname(os.path.abspath(__file__))
     return formatting_path(exe_dir)
 
-def get_config(config_key: str): # 需要优化
+def get_config(config_key: str):
+    cpf_path = config.exe_dir + "conf.dir" # cpf: config path file 指向配置目录路径的文件
     if config.configdir_path == None:
         match platform.system():
             case "Linux":
-                if os.path.isfile(config.exe_dir + "conf.dir"):
-                    with open(config.exe_dir + "conf.dir", "r", encoding="utf-8") as cpf: # cpf: config path file 指向配置目录路径的文件
+                if os.path.isfile(cpf_path):
+                    with open(cpf_path, "r", encoding="utf-8") as cpf:
                         configdir_path = cpf.read().strip()
                 else:
-                    configdir_path = "/etc/check_duplicate_files/"
+                    configdir_path = config.exe_dir + "conf.d/"
             case "Windows":
-                if os.path.isfile(config.exe_dir + "conf.dir"):
-                    with open(config.exe_dir + "conf.dir", "r", encoding="utf-8") as cpf:
+                if os.path.isfile(cpf_path):
+                    with open(cpf_path, "r", encoding="utf-8") as cpf:
                         configdir_path = cpf.read().strip()
                 else:
                     configdir_path = config.exe_dir + "conf.d/"
@@ -45,10 +46,10 @@ def get_config(config_key: str): # 需要优化
     if config.configdir_path == None:
         print(config.l10n_data.get_text("inquiry_newly_built_conf.d"))
         if ask_for_consent():
-            with open(config.exe_dir + "conf.dir", "w", encoding="utf-8") as cpf:
-                cpf.write(config.exe_dir + "conf.d/")
-            os.mkdir(config.exe_dir + "conf.d/")
-            config.configdir_path = config.exe_dir + "conf.d/"
+            with open(cpf_path, "w", encoding="utf-8") as cpf:
+                cpf.write(configdir_path)
+            os.mkdir(configdir_path)
+            config.configdir_path = configdir_path
         return None
     config_path = config.configdir_path + config_key
     if not (os.path.isfile(config_path)):
