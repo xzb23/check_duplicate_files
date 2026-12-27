@@ -1,4 +1,4 @@
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 from .checker import traverse_dir, hash_files_from_glist
 from .runing_data import file_path_list, hashs_info, hash_to_files
