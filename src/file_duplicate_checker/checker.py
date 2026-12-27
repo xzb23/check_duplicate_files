@@ -62,10 +62,19 @@ def print_info(hashs_info: runing_data.FileInfoGroup = runing_data.hashs_info, h
         print_size_if_one += hashs_info[t].size
         if this_file_count > 1:
             count += 1
-            print(t, f"size: {hashs_info[t].size} Byte")
+            print(t, end="  ")
+            for show_info in config.show_infos:
+                match show_info:
+                    case "size":
+                        print(f"{show_info}: {common.add_unit(hashs_info[t].size)}", end=" ")
+                    case "total_size":
+                        print(f"{show_info}: {common.add_unit(hashs_info[t].size*this_file_count)}", end=" ")
+                    case "duplicate_size":
+                        print(f"{show_info}: {common.add_unit(hashs_info[t].size*(this_file_count-1))}", end=" ")
+            print()
             for fp in hash2paths[t]:
                 print("\t", fp)
-    print()
+            print()
     if count == 0:
         print(config.l10n_data.get_text("info_print_info_not_duplicate_msg"))
 
@@ -89,6 +98,9 @@ def reg_opts():
     parser.add_argument("-P", "--path", default=None, required=False, help=config.l10n_data.get_text("help_path"))
     parser.add_argument("--fsize", default=None, required=False, help=config.l10n_data.get_text("help_fsize"))
     parser.add_argument("--sort", default=None, required=False, help=config.l10n_data.get_text("help_sort"))
+    parser.add_argument("--size", action="store_true", help=config.l10n_data.get_text(""))
+    parser.add_argument("--total-size", action="store_true", help=config.l10n_data.get_text(""))
+    parser.add_argument("--duplicate-size", action="store_true", help=config.l10n_data.get_text(""))
     args = parser.parse_args()
     if args.path != None:
         config.work_dir = common.formatting_path(args.path)
@@ -102,6 +114,14 @@ def reg_opts():
         if config.sort_mode not in config.sort_mode_dict:
             print("sort_mode_err")
             exit(-2) # 其它用户输入错误
+    if args.size or args.total_size or args.duplicate_size:
+        if args.size:
+            config.show_infos.append("size")
+        if args.total_size:
+            config.show_infos.append("total_size")
+        if args.duplicate_size:
+            config.show_infos.append("duplicate_size")
+    else: config.show_infos.append("size")
 
 def init():
     if not os.path.exists(config.work_dir):
