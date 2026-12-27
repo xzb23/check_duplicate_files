@@ -98,9 +98,9 @@ def reg_opts():
     parser.add_argument("-P", "--path", default=None, required=False, help=config.l10n_data.get_text("help_path"))
     parser.add_argument("--fsize", default=None, required=False, help=config.l10n_data.get_text("help_fsize"))
     parser.add_argument("--sort", default=None, required=False, help=config.l10n_data.get_text("help_sort"))
-    parser.add_argument("--size", action="store_true", help=config.l10n_data.get_text(""))
-    parser.add_argument("--total-size", action="store_true", help=config.l10n_data.get_text(""))
-    parser.add_argument("--duplicate-size", action="store_true", help=config.l10n_data.get_text(""))
+    parser.add_argument("--size", action="store_true", help=config.l10n_data.get_text("help_size"))
+    parser.add_argument("--total-size", action="store_true", help=config.l10n_data.get_text("help_total-size"))
+    parser.add_argument("--duplicate-size", action="store_true", help=config.l10n_data.get_text("help_duplicate-size"))
     args = parser.parse_args()
     if args.path != None:
         config.work_dir = common.formatting_path(args.path)
