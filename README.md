@@ -35,11 +35,15 @@
 `file_duplicate_checker [--help]`
 
 # 参数选项
-```
--h, --help       查看帮助
--P, --path PATH  指定检查的目录, 默认当前工作目录
---fsize FSIZE    只打印文件大小不小于fsize Byte的重复文件
---sort SORT      对输出列表重新排序，s+/s-为按文件大小升序/降序、t+/t-为按修改时间升序/降序。默认不重新排序
+``` shell
+options:
+  -h, --help        show this help message and exit
+  -P, --path PATH   指定检查的目录, 默认当前工作目录
+  --fsize FSIZE     只打印文件大小不小于fsize Byte的重复文件
+  --sort SORT       对输出列表重新排序，s+/s-为按文件大小升序/降序、t+/t-为按修改时间升序/降序。默认不重新排序
+  --size            输出时展示每个文件大小
+  --total-size      输出时展示每个重复文件组总大小
+  --duplicate-size  输出时展示每个重复文件组重复部分大小
 ```
 
 # 更新计划
