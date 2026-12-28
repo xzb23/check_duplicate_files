@@ -24,7 +24,7 @@ class FileInfoGroup(dict):
                 self.__getitem__(value.hash_value).update_time = value.update_time
                 return None
         return super().__setitem__(key, value)
-    def get_sorted_key(self, getsortkeyfunc, reverse):
+    def get_sorted_key(self, getsortkeyfunc, reverse): # 计划: 使用实际占用而不仅仅是文件大小
         return sorted(self, key=lambda key: getsortkeyfunc(self, key), reverse=reverse)
 
 file_path_list: list[str] = []

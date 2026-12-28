@@ -73,7 +73,13 @@ def add_unit(num: int) -> str:
     return num+unit
 
 def getsortkeyfunc_s(dict: FileInfoGroup, key):
-    return dict[key].size
+    match config.sort_by_size_:
+        case "1":
+            return dict[key].size
+        case "d":
+            return dict[key].size * (dict[key].file_count-1)
+        case "c":
+            return dict[key].size * dict[key].file_count
 
 def getsortkeyfunc_t(dict: FileInfoGroup, key):
     return dict[key].update_time

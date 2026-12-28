@@ -1,8 +1,9 @@
 from ._in_package import *
 from . import config
-from . import common
 from . import runing_data
 from . import I18n
+from . import common
+from . import set_conf
 
 
 def traverse_dir(root_dir):
@@ -47,8 +48,8 @@ def print_info(hashs_info: runing_data.FileInfoGroup = runing_data.hashs_info, h
     print_size_total = 0
     print_size_if_one = 0
     count = 0
-    if config.sort_mode_dict[config.sort_mode] != None:
-        hashs_info_sorted = hashs_info.get_sorted_key(config.sort_mode_dict[config.sort_mode][0], config.sort_mode_dict[config.sort_mode][1])
+    if config.sort_mode != None:
+        hashs_info_sorted = hashs_info.get_sorted_key(config.sort_by_, config.sort_rule_)
     else: hashs_info_sorted = hashs_info
     for t in hashs_info_sorted:
         this_file_count = hashs_info[t].file_count
@@ -111,9 +112,6 @@ def reg_opts():
         config.flag_size = int(args.fsize)
     if args.sort != None:
         config.sort_mode = args.sort
-        if config.sort_mode not in config.sort_mode_dict:
-            print("sort_mode_err")
-            exit(-2) # 其它用户输入错误
     if args.size or args.total_size or args.duplicate_size:
         if args.size:
             config.show_infos.append("size")
@@ -121,7 +119,7 @@ def reg_opts():
             config.show_infos.append("total_size")
         if args.duplicate_size:
             config.show_infos.append("duplicate_size")
-    else: config.show_infos.append("size")
+    else: config.show_infos.append("duplicate_size")
 
 def init():
     if not os.path.exists(config.work_dir):
@@ -135,10 +133,7 @@ def init():
         config.lang = lang
     config.l10n_data = I18n.get_lang_file(config.lang)
     reg_opts()
-    config.sort_mode_dict["s+"] = (common.getsortkeyfunc_s, False)
-    config.sort_mode_dict["s-"] = (common.getsortkeyfunc_s, True)
-    config.sort_mode_dict["t+"] = (common.getsortkeyfunc_t, False)
-    config.sort_mode_dict["t-"] = (common.getsortkeyfunc_t, True)
+    set_conf.set_sort_mode()
 
 def main():
     init()

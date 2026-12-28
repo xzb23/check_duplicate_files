@@ -2,9 +2,12 @@ from ._in_package import *
 
 flag_size: int = 0
 work_dir: str = "."
-sort_mode_dict: dict[str, tuple[typing.Callable, bool] | None] = {"default": None, 
-    "s+": (None, False), "s-": (None, True), "t+": (None, False), "t-": (None, True)} # s+(Ascend by size) s- t+(Ascend by update time) t-
-sort_mode: str = "default"
+
+sort_mode: str | None = None
+sort_by_: typing.Callable
+sort_rule_: bool
+sort_by_size_: str
+
 show_infos = []
 
 exe_dir: str
