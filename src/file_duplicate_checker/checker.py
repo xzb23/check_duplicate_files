@@ -13,6 +13,7 @@ def traverse_dir(root_dir):
         for filename in files:
             runing_data.file_path_list.append(path + filename)
     print(common.safe_format(config.l10n_data.get_text("info_traverse_dir"), len(runing_data.file_path_list)))
+    return runing_data.file_path_list
 
 
 def hash_files_from_glist(algorithm: typing.Callable):
@@ -39,6 +40,7 @@ def hash_files_from_glist(algorithm: typing.Callable):
     if p_old_i != -1 or i != p_old_i:
         print(f"\r{i}/{file_count}", end="")
     print()
+    return runing_data.hashs_info, runing_data.hash_to_files
     
 
 
