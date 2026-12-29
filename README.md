@@ -1,7 +1,7 @@
 重复文件检查工具
 ===
 # 功能
-通过检查指定路径下所有文件的散列值判断重复文件
+通过检查指定路径下所有文件的散列值查找重复文件
 
 # 安装
 ## pip
@@ -36,11 +36,20 @@
 
 # 参数选项
 ``` shell
+usage: python.exe E:\Project\check_duplicate_files\.venv\Scripts\dupfilecheck [-h] [-P PATH] [--fsize FSIZE] [--sort SORT] [--size]
+                                                                              [--total-size] [--duplicate-size]
+
+通过检查指定路径下所有文件的散列值查找重复文件的工具
+
 options:
   -h, --help        show this help message and exit
   -P, --path PATH   指定检查的目录, 默认当前工作目录
   --fsize FSIZE     只打印文件大小不小于fsize Byte的重复文件
-  --sort SORT       对输出列表重新排序，s+/s-为按文件大小升序/降序、t+/t-为按修改时间升序/降序。默认不重新排序
+  --sort SORT       重新排序输出列表。
+                    ├ s+ / s-: 按文件大小升序 / 降序;
+                    ├ t+ / t-: 按修改时间升序 / 降序;
+                    ├ 1s+ / ds+ / cs+: 在每个相同文件组内，分别按单文件大小 / 重复部分大小 / 总大小排序。
+                    └ 默认不重新排序。
   --size            输出时展示每个文件大小
   --total-size      输出时展示每个重复文件组总大小
   --duplicate-size  输出时展示每个重复文件组重复部分大小
